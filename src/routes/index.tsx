@@ -1,3 +1,4 @@
+import { ChairmanMessage } from '../components/home/ChairmanMessage'
 import { BRAND } from '../lib/branding'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight, GraduationCap, HeartPulse, HandHeart, BriefcaseBusiness, ShieldCheck } from 'lucide-react'
@@ -59,25 +60,33 @@ function HomePage() {
         </Link>
         <LanguageSwitcher />
       </header>
-      <main className="welcome-main">
-        <section className="welcome-intro" aria-labelledby="welcome-heading">
-          <span className="welcome-eyebrow"><ShieldCheck size={16} aria-hidden="true" />{text.welcome}</span>
-          <h1 id="welcome-heading">{text.title}<span>{text.accent}</span></h1>
-          <p className="welcome-tagline" lang="en" dir="ltr">{BRAND.tagline}</p>
-          <p>{text.description}</p>
-          <div className="welcome-links">
+      <main className="welcome-main welcome-main--leadership">
+        <div className="welcome-membership-column">
+          <section className="welcome-intro" aria-labelledby="welcome-heading">
+            <span className="welcome-eyebrow"><ShieldCheck size={16} aria-hidden="true" />{text.welcome}</span>
+            <h1 id="welcome-heading">{text.title}<span>{text.accent}</span></h1>
+            <p className="welcome-tagline" lang="en" dir="ltr">{BRAND.tagline}</p>
+            <p className="welcome-description">{text.description}</p>
+            <div className="welcome-links welcome-links--intro">
+              <Link to="/about">{text.about}<ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link to="/contact">{text.contact}</Link>
+            </div>
+          </section>
+          <section className="welcome-account" aria-labelledby="account-heading">
+            <span className="welcome-account-label">{copy.portalBadge}</span>
+            <h2 id="account-heading">{text.account}</h2>
+            <p>{text.help}</p>
+            <Link className="primary-btn welcome-action" to="/login">{text.login}<ArrowRight size={19} aria-hidden="true" /></Link>
+            <Link className="secondary-btn welcome-action" to="/signup">{text.signup}</Link>
+            <div className="welcome-note"><ShieldCheck size={18} aria-hidden="true" /><p>{text.note}</p></div>
+          </section>
+          {/* Only one link group is displayed at each breakpoint, preserving focus order. */}
+          <div className="welcome-links welcome-links--desktop">
             <Link to="/about">{text.about}<ArrowRight size={16} aria-hidden="true" /></Link>
             <Link to="/contact">{text.contact}</Link>
           </div>
-        </section>
-        <section className="welcome-account" aria-labelledby="account-heading">
-          <span className="welcome-account-label">{copy.portalBadge}</span>
-          <h2 id="account-heading">{text.account}</h2>
-          <p>{text.help}</p>
-          <Link className="primary-btn welcome-action" to="/login">{text.login}<ArrowRight size={19} aria-hidden="true" /></Link>
-          <Link className="secondary-btn welcome-action" to="/signup">{text.signup}</Link>
-          <div className="welcome-note"><ShieldCheck size={18} aria-hidden="true" /><p>{text.note}</p></div>
-        </section>
+        </div>
+        <ChairmanMessage />
         <section className="welcome-programs" aria-labelledby="programs-heading">
           <h2 id="programs-heading">{text.programs}</h2>
           <div className="welcome-program-grid">

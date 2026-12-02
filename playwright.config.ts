@@ -17,6 +17,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', testIgnore: ['**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts'], use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', testMatch: ['**/public.spec.ts', '**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts'], use: { ...devices['Pixel 7'] } },
+    { name: 'mobile', testMatch: ['**/public.spec.ts', '**/home-leadership.spec.ts', '**/mobile-workflow.spec.ts', '**/release-mobile.spec.ts'], use: { ...devices['Pixel 7'] } },
   ],
 })
